@@ -1,0 +1,7 @@
+{
+    "model": "CatBoost",
+    "actual_price": 140000.0,
+    "predicted_price": 143863.606598464,
+    "base_value": 181446.8708103202,
+    "shap_sum": -37583.26421185635
+}
