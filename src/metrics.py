@@ -1,5 +1,6 @@
 
 import numpy as np
+import pandas as pd
 from sklearn.metrics import (
     mean_absolute_error,
     mean_squared_error,
@@ -11,6 +12,12 @@ from data_loader import RANDOM_STATE
 
 
 CV_SPLITS = 5
+
+SCORING = {
+    "MAE": "neg_mean_absolute_error",
+    "RMSE": "neg_root_mean_squared_error",
+    "R2": "r2"
+}
 
 
 def calculate_metrics(y_true, y_pred):
@@ -29,35 +36,44 @@ def build_cv():
     )
 
 
-def evaluate_cv(model, X, y):
-    scoring = {
-        "MAE": "neg_mean_absolute_error",
-        "RMSE": "neg_root_mean_squared_error",
-        "R2": "r2"
-    }
-
+def evaluate_cv_folds(model, X, y):
     scores = cross_validate(
         model,
         X,
         y,
         cv=build_cv(),
-        scoring=scoring,
+        scoring=SCORING,
         n_jobs=1,
-        error_score="raise"
+        error_score="raise",
+        return_train_score=False
     )
 
-    mae = -scores["test_MAE"]
-    rmse = -scores["test_RMSE"]
-    r2 = scores["test_R2"]
+    return pd.DataFrame({
+        "fold": np.arange(1, CV_SPLITS + 1),
+        "MAE": -scores["test_MAE"],
+        "RMSE": -scores["test_RMSE"],
+        "R2": scores["test_R2"],
+        "fit_time": scores["fit_time"],
+        "score_time": scores["score_time"]
+    })
 
-    return {
-        "MAE_mean": float(mae.mean()),
-        "MAE_std": float(mae.std()),
-        "RMSE_mean": float(rmse.mean()),
-        "RMSE_std": float(rmse.std()),
-        "R2_mean": float(r2.mean()),
-        "R2_std": float(r2.std())
-    }
+
+def summarize_cv(fold_results):
+    summary = {}
+
+    for metric in ["MAE", "RMSE", "R2"]:
+        values = fold_results[metric].to_numpy()
+
+        summary[f"{metric}_mean"] = float(values.mean())
+        summary[f"{metric}_std"] = float(values.std())
+
+    return summary
+
+
+def evaluate_cv(model, X, y):
+    fold_results = evaluate_cv_folds(model, X, y)
+
+    return summarize_cv(fold_results)
 
 
 def print_metrics(metrics):
