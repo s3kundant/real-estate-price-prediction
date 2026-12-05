@@ -1,0 +1,17 @@
+feature,dtype,missing_count,unique_count
+HouseAge,int64,0,121
+RemodelAge,int64,0,61
+GarageAge,float64,64,99
+TotalSF,int64,0,821
+TotalBathrooms,float64,0,10
+TotalPorchSF,int64,0,270
+TotalOutdoorSF,int64,0,395
+HasGarage,float64,0,2
+HasBasement,float64,0,2
+HasFireplace,float64,0,2
+HasPool,float64,0,2
+HasSecondFloor,float64,0,2
+IsRemodeled,float64,0,2
+IsNewHouse,float64,0,2
+QualityAreaInteraction,int64,0,940
+QualityConditionInteraction,int64,0,31
