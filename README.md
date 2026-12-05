@@ -1,17 +1,15 @@
 
-# Real Estate Price Prediction
+# Прогнозирование стоимости недвижимости
 
-## Project Overview
+## О проекте
 
-A Data Science project focused on predicting real estate
-prices using classical machine learning algorithms.
+Data Science проект, направленный на прогнозирование стоимости недвижимости с использованием алгоритмов классического машинного обучения.
 
-## Objective
+## Цель проекта
 
-Build and evaluate machine learning models capable of
-predicting property prices based on their characteristics.
+Разработать, обучить и сравнить модели машинного обучения, способные прогнозировать стоимость недвижимости на основе её характеристик.
 
-## Technologies
+## Технологический стек
 
 - Python
 - NumPy
@@ -21,7 +19,7 @@ predicting property prices based on their characteristics.
 - Scikit-learn
 - Jupyter Notebook
 
-## Project Structure
+## Структура проекта
 
     real-estate-price-prediction/
     ├── data/
@@ -31,32 +29,39 @@ predicting property prices based on their characteristics.
     ├── src/
     ├── models/
     ├── reports/
+    ├── .gitignore
     ├── requirements.txt
     └── README.md
 
-## Installation
+## Установка и запуск
 
-Create a virtual environment:
+Создание виртуального окружения:
 
     python3 -m venv .venv
 
-Activate the environment on macOS or Linux:
+Активация виртуального окружения:
 
     source .venv/bin/activate
 
-Install the dependencies:
+Установка зависимостей:
 
     python -m pip install -r requirements.txt
 
-## Development Roadmap
+## Этапы разработки
 
-- [x] Project initialization
-- [ ] Dataset collection
-- [ ] Exploratory data analysis
-- [ ] Data preprocessing
-- [ ] Feature engineering
-- [ ] Model training
-- [ ] Hyperparameter tuning
-- [ ] Model evaluation
-- [ ] Model interpretation
-- [ ] Final documentation
+- [x] Инициализация проекта
+- [ ] Загрузка датасета
+- [ ] Исследовательский анализ данных
+- [ ] Визуализация данных
+- [ ] Предобработка данных
+- [ ] Генерация признаков
+- [ ] Разработка базовой модели
+- [ ] Линейная регрессия
+- [ ] Случайный лес
+- [ ] CatBoost
+- [ ] Кросс-валидация
+- [ ] Подбор гиперпараметров
+- [ ] Сравнение качества моделей
+- [ ] Интерпретация предсказаний с помощью SHAP
+- [ ] Сохранение обученной модели
+- [ ] Итоговая документация
