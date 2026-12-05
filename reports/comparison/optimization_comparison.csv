@@ -1,0 +1,4 @@
+original_model,optimized_model,original_MAE,optimized_MAE,improvement_percent
+Linear Regression,Ridge,18631.61530842982,18066.119830153788,3.035139299061073
+Random Forest,Random Forest Tuned,17546.693829157644,17025.412122027563,2.9708257988969904
+CatBoost,CatBoost Tuned,14678.615126552457,14729.139388065256,-0.34420318999579635
