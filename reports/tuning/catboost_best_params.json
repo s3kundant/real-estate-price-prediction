@@ -1,0 +1,6 @@
+{
+    "model__learning_rate": 0.03,
+    "model__l2_leaf_reg": 3,
+    "model__iterations": 800,
+    "model__depth": 4
+}

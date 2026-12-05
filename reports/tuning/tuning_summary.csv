@@ -1,0 +1,4 @@
+model,best_cv_mae,best_params
+CatBoost,15578.424434727001,"{""model__learning_rate"": 0.03, ""model__l2_leaf_reg"": 3, ""model__iterations"": 800, ""model__depth"": 4}"
+Random Forest,17498.634444073527,"{""model__n_estimators"": 200, ""model__min_samples_leaf"": 1, ""model__max_features"": 0.7, ""model__max_depth"": 20}"
+Ridge,18449.777415944325,"{""model__alpha"": 10.0}"
